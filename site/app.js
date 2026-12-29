@@ -1,7 +1,9 @@
-import { I18N, SAMPLES } from "/i18n.js";
+import { I18N, SAMPLE_GROUPS } from "/i18n.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+const ALL_SAMPLES = Object.fromEntries(SAMPLE_GROUPS.flatMap((g) => g.items.map((it) => [it.id, it])));
 
 let lang = detectLang();
 let glyphData = null;
@@ -9,6 +11,7 @@ let glyphFace = "large";
 let glyphLimit = 140;
 let currentFace = "large";
 let currentDir = "vertical";
+let currentSpec = "compare";
 
 function detectLang() {
   try {
@@ -30,6 +33,25 @@ function t(key, vars = {}) {
   return s;
 }
 
+function buildSampleSelect() {
+  const sel = $("#sample-select");
+  const prev = sel.value || "daxue-warichu";
+  const frag = document.createDocumentFragment();
+  for (const grp of SAMPLE_GROUPS) {
+    const og = document.createElement("optgroup");
+    og.label = t(grp.groupKey);
+    for (const item of grp.items) {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = item.label;
+      og.appendChild(opt);
+    }
+    frag.appendChild(og);
+  }
+  sel.replaceChildren(frag);
+  sel.value = ALL_SAMPLES[prev] ? prev : "daxue-warichu";
+}
+
 function applyLang(next) {
   lang = I18N[next] ? next : "en";
   document.documentElement.lang = lang;
@@ -46,6 +68,9 @@ function applyLang(next) {
   for (const el of $$("[data-i18n-aria]")) {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   }
+  buildSampleSelect();
+  const s = SPECIMENS[currentSpec];
+  if (s) $("#specimen-img").alt = t(s.cap);
   if (glyphData) renderGlyphs();
 }
 
@@ -55,11 +80,9 @@ function systemScheme() {
 }
 
 function renderedScheme() {
-  let stored = null;
-  try {
-    stored = localStorage.getItem("color-scheme");
-  } catch {}
-  return stored === "dark" || stored === "light" ? stored : systemScheme();
+  const meta = $('meta[name="color-scheme"]')?.content;
+  if (meta === "dark" || meta === "light") return meta;
+  return systemScheme();
 }
 
 function syncMeta(value) {
@@ -96,9 +119,34 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("#site-select").open = false;
 });
 
-/* --- Live Type Tester --- */
+/* --- Live Type Tester with inline double-column warichu (雙行小字) --- */
 const stage = $("#tester-stage");
 const stageWrap = $("#tester-stage-wrap");
+
+function renderSampleText(raw) {
+  const frag = document.createDocumentFragment();
+  const re = /\(([^)]+)\)/g;
+  let last = 0;
+  for (const m of raw.matchAll(re)) {
+    if (m.index > last) frag.appendChild(document.createTextNode(raw.slice(last, m.index)));
+    const note = m[1];
+    const chars = [...note];
+    const half = Math.ceil(chars.length / 2);
+    const wrap = document.createElement("span");
+    wrap.className = "warichu";
+    const right = document.createElement("span");
+    right.className = "w-r";
+    right.textContent = chars.slice(0, half).join("");
+    const left = document.createElement("span");
+    left.className = "w-l";
+    left.textContent = chars.slice(half).join("");
+    wrap.append(right, left);
+    frag.appendChild(wrap);
+    last = m.index + m[0].length;
+  }
+  if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last)));
+  stage.replaceChildren(frag);
+}
 
 function updateTesterStyle() {
   const fam =
@@ -122,52 +170,59 @@ function updateTesterStyle() {
   $("#out-leading").textContent = leading;
 
   const alt = $("#alt-mode").value;
-  const vert = currentDir === "vertical" ? '"vert" 1' : '"vert" 0';
   if (alt === "calt") {
+    const vert = currentDir === "vertical" ? '"vert" 1' : '"vert" 0';
     stage.style.fontFeatureSettings = `${vert}, "calt" 1`;
   } else if (alt === "off") {
-    stage.style.fontFeatureSettings = `${vert}, "calt" 0`;
+    stage.style.fontFeatureSettings = '"vert" 0, "calt" 0';
   } else {
-    stage.style.fontFeatureSettings = `${vert}, "calt" 0, "${alt}" 1`;
+    stage.style.fontFeatureSettings = `"vert" 0, "calt" 0, "${alt}" 1`;
   }
 }
 
+function setFace(face) {
+  currentFace = face;
+  for (const b of $$("[data-face]")) {
+    const on = b.dataset.face === face;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  updateTesterStyle();
+}
+
 for (const btn of $$("[data-face]")) {
-  btn.addEventListener("click", () => {
-    currentFace = btn.dataset.face;
-    for (const b of $$("[data-face]")) b.classList.toggle("is-active", b === btn);
-    updateTesterStyle();
-  });
+  btn.addEventListener("click", () => setFace(btn.dataset.face));
 }
 
 for (const btn of $$("[data-dir]")) {
   btn.addEventListener("click", () => {
     currentDir = btn.dataset.dir;
-    for (const b of $$("[data-dir]")) b.classList.toggle("is-active", b === btn);
+    for (const b of $$("[data-dir]")) {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
     updateTesterStyle();
   });
 }
 
-for (const btn of $$("[data-sample]")) {
-  btn.addEventListener("click", () => {
-    const key = btn.dataset.sample;
-    stage.textContent = SAMPLES[key] || SAMPLES.daxue;
-    for (const b of $$("[data-sample]")) b.classList.toggle("is-active", b === btn);
-    if (key === "composed") {
-      currentFace = "composed";
-      for (const b of $$("[data-face]")) b.classList.toggle("is-active", b.dataset.face === "composed");
-      updateTesterStyle();
-    }
-  });
-}
+$("#sample-select").addEventListener("change", (e) => {
+  const item = ALL_SAMPLES[e.target.value];
+  if (!item) return;
+  renderSampleText(item.text);
+  if (item.face) setFace(item.face);
+  else if (currentFace === "composed") setFace("large");
+});
 
 for (const id of ["#ctrl-size", "#ctrl-track", "#ctrl-leading", "#alt-mode"]) {
   $(id).addEventListener("input", updateTesterStyle);
 }
 
-/* --- Specimen Tabs --- */
+/* --- Specimen Switcher --- */
 const SPECIMENS = {
   compare: { src: "/specimens/page-comparison.jpg", cap: "specCaptionCompare" },
+  hunmin: { src: "/specimens/hunmin.jpg", cap: "specCaptionHunmin" },
+  daxueLunyu: { src: "/specimens/daxue-lunyu.jpg", cap: "specCaptionDaxueLunyu" },
   shishuo: { src: "/specimens/shishuo.jpg", cap: "specCaptionShishuo" },
   lanting: { src: "/specimens/lanting.jpg", cap: "specCaptionLanting" },
   composed: { src: "/specimens/composed-verses.png", cap: "specCaptionComposed" },
@@ -175,16 +230,20 @@ const SPECIMENS = {
 
 for (const btn of $$("[data-spec]")) {
   btn.addEventListener("click", () => {
-    const s = SPECIMENS[btn.dataset.spec];
+    const key = btn.dataset.spec;
+    const s = SPECIMENS[key];
     if (!s) return;
-    $("#specimen-img").src = s.src;
+    currentSpec = key;
+    const img = $("#specimen-img");
+    img.src = s.src;
+    img.alt = t(s.cap);
     const cap = $("#specimen-caption");
     cap.dataset.i18n = s.cap;
     cap.textContent = t(s.cap);
     for (const b of $$("[data-spec]")) {
       const on = b === btn;
       b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", String(on));
+      b.setAttribute("aria-pressed", String(on));
     }
   });
 }
@@ -223,9 +282,19 @@ function renderGlyphs() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "glyph-cell";
-    btn.innerHTML = `<span class="glyph-char">${r.c}</span><span class="glyph-cp">${r.u.slice(2)}</span>${
-      r.a > 0 ? `<span class="glyph-alt-dot">+${r.a}</span>` : ""
-    }`;
+    const chEl = document.createElement("span");
+    chEl.className = "glyph-char";
+    chEl.textContent = r.c;
+    const cpEl = document.createElement("span");
+    cpEl.className = "glyph-cp";
+    cpEl.textContent = r.u.slice(2);
+    btn.append(chEl, cpEl);
+    if (r.a > 0) {
+      const dot = document.createElement("span");
+      dot.className = "glyph-alt-dot";
+      dot.textContent = `+${r.a}`;
+      btn.appendChild(dot);
+    }
     btn.addEventListener("click", () => openGlyphDialog(r));
     frag.appendChild(btn);
   }
@@ -237,7 +306,11 @@ for (const btn of $$("[data-gface]")) {
   btn.addEventListener("click", () => {
     glyphFace = btn.dataset.gface;
     glyphLimit = 140;
-    for (const b of $$("[data-gface]")) b.classList.toggle("is-active", b === btn);
+    for (const b of $$("[data-gface]")) {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
     renderGlyphs();
   });
 }
@@ -286,7 +359,9 @@ function openGlyphDialog(r) {
     }
   } else {
     rows.push([t("dlgOccurrences"), String(r.n || 1)]);
-    if (r.a > 0) rows.push([t("dlgAlternates"), `${r.a} (ss01–ss0${Math.min(r.a, 5)})`]);
+    const maxSs = glyphFace === "small" ? 1 : 3;
+    const shownAlts = Math.min(r.a || 0, maxSs);
+    if (shownAlts > 0) rows.push([t("dlgAlternates"), `${r.a} (ss01${shownAlts > 1 ? `–ss0${shownAlts}` : ""})`]);
     if (r.tx) rows.push([t("dlgTextForm"), r.tx]);
     if (r.p) {
       rows.push([
@@ -307,15 +382,16 @@ function openGlyphDialog(r) {
   );
 
   const altsEl = $("#dlg-alts");
+  const maxSs = glyphFace === "small" ? 1 : 3;
   if (r.a > 0) {
     const chips = [];
-    for (let i = 1; i <= Math.min(r.a, 5); i++) {
+    for (let i = 1; i <= Math.min(r.a, maxSs); i++) {
       const chip = document.createElement("div");
       chip.className = "dlg-alt-chip";
       const g = document.createElement("span");
       g.textContent = r.c;
       g.style.fontFamily = fam;
-      g.style.fontFeatureSettings = `"calt" 0, "ss0${i}" 1`;
+      g.style.fontFeatureSettings = `"vert" 0, "calt" 0, "ss0${i}" 1`;
       const lbl = document.createElement("span");
       lbl.textContent = `ss0${i}`;
       chip.append(g, lbl);
@@ -363,7 +439,7 @@ $("#copy-css").addEventListener("click", async () => {
 
 /* Boot */
 $("#lang-select").addEventListener("change", (e) => applyLang(e.target.value));
-stage.textContent = SAMPLES.daxue;
 applyLang(lang);
+renderSampleText(ALL_SAMPLES["daxue-warichu"].text);
 updateTesterStyle();
 loadGlyphs();

@@ -126,11 +126,9 @@
     <section class="section wrap" id="tester">
       <div class="section-head">
         <h2 data-i18n="testerTitle">Live Type Tester</h2>
-        <div class="preset-pills" role="group" aria-label="Sample texts">
-          <button type="button" class="pill is-active" data-sample="daxue" data-i18n="sampleDaxue">Daxue Yanyi (1434)</button>
-          <button type="button" class="pill" data-sample="lanting" data-i18n="sampleLanting">Lantingji Xu</button>
-          <button type="button" class="pill" data-sample="shishuo" data-i18n="sampleShishuo">Shishuo Xinyu</button>
-          <button type="button" class="pill" data-sample="composed" data-i18n="sampleComposed">Composed verses</button>
+        <div class="sample-picker">
+          <label for="sample-select" class="ctrl-label" data-i18n="testerSample">Sample text</label>
+          <select id="sample-select" class="sample-select"></select>
         </div>
       </div>
 
@@ -138,48 +136,46 @@
         <div class="tester-toolbar">
           <div class="ctrl-group">
             <span class="ctrl-label" data-i18n="testerFace">Face</span>
-            <div class="seg" role="group">
-              <button type="button" class="seg-btn is-active" data-face="large" data-i18n="faceLarge">Large</button>
-              <button type="button" class="seg-btn" data-face="small" data-i18n="faceSmall">Small</button>
-              <button type="button" class="seg-btn" data-face="composed" data-i18n="faceComposed">Composed + Large</button>
+            <div class="seg" role="group" aria-label="Font face">
+              <button type="button" class="seg-btn is-active" aria-pressed="true" data-face="large" data-i18n="faceLarge">Large</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-face="small" data-i18n="faceSmall">Small</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-face="composed" data-i18n="faceComposed">Composed + Large</button>
             </div>
           </div>
 
           <div class="ctrl-group">
             <span class="ctrl-label" data-i18n="testerDir">Direction</span>
-            <div class="seg" role="group">
-              <button type="button" class="seg-btn is-active" data-dir="vertical" data-i18n="dirVertical">Vertical</button>
-              <button type="button" class="seg-btn" data-dir="horizontal" data-i18n="dirHorizontal">Horizontal</button>
+            <div class="seg" role="group" aria-label="Writing direction">
+              <button type="button" class="seg-btn is-active" aria-pressed="true" data-dir="vertical" data-i18n="dirVertical">Vertical</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-dir="horizontal" data-i18n="dirHorizontal">Horizontal</button>
             </div>
           </div>
 
-          <label class="ctrl-group">
-            <span class="ctrl-label" data-i18n="testerAlt">Alternates</span>
+          <div class="ctrl-group">
+            <label for="alt-mode" class="ctrl-label" data-i18n="testerAlt">Alternates</label>
             <select id="alt-mode">
               <option value="calt" data-i18n="altAuto">Auto (calt)</option>
               <option value="off" data-i18n="altOff">Default only</option>
               <option value="ss01">ss01</option>
               <option value="ss02">ss02</option>
               <option value="ss03">ss03</option>
-              <option value="ss04">ss04</option>
-              <option value="ss05">ss05</option>
             </select>
-          </label>
+          </div>
 
-          <label class="ctrl-group ctrl-range">
-            <span class="ctrl-label"><span data-i18n="testerSize">Size</span> <output id="out-size">44px</output></span>
+          <div class="ctrl-group ctrl-range">
+            <div class="ctrl-label"><label for="ctrl-size" data-i18n="testerSize">Size</label><output id="out-size" for="ctrl-size">44px</output></div>
             <input type="range" id="ctrl-size" min="22" max="92" value="44">
-          </label>
+          </div>
 
-          <label class="ctrl-group ctrl-range">
-            <span class="ctrl-label"><span data-i18n="testerTrack">Tracking</span> <output id="out-track">0.04em</output></span>
+          <div class="ctrl-group ctrl-range">
+            <div class="ctrl-label"><label for="ctrl-track" data-i18n="testerTrack">Tracking</label><output id="out-track" for="ctrl-track">0.04em</output></div>
             <input type="range" id="ctrl-track" min="-5" max="25" value="4">
-          </label>
+          </div>
 
-          <label class="ctrl-group ctrl-range">
-            <span class="ctrl-label"><span data-i18n="testerLeading">Line height</span> <output id="out-leading">1.55</output></span>
+          <div class="ctrl-group ctrl-range">
+            <div class="ctrl-label"><label for="ctrl-leading" data-i18n="testerLeading">Line height</label><output id="out-leading" for="ctrl-leading">1.55</output></div>
             <input type="range" id="ctrl-leading" min="115" max="220" value="155">
-          </label>
+          </div>
         </div>
 
         <div class="tester-stage-wrap" id="tester-stage-wrap" data-dir="vertical">
@@ -196,17 +192,19 @@
     <section class="section wrap" id="specimen">
       <div class="section-head">
         <h2 data-i18n="specimenTitle">Print &amp; Typeset Specimens</h2>
-        <div class="preset-pills" role="tablist" aria-label="Specimens">
-          <button type="button" class="pill is-active" role="tab" aria-selected="true" data-spec="compare" data-i18n="specCompare">1434 Print vs. Revival</button>
-          <button type="button" class="pill" role="tab" aria-selected="false" data-spec="shishuo" data-i18n="specShishuo">Shishuo Xinyu</button>
-          <button type="button" class="pill" role="tab" aria-selected="false" data-spec="lanting" data-i18n="specLanting">Lantingji Xu</button>
-          <button type="button" class="pill" role="tab" aria-selected="false" data-spec="composed" data-i18n="specComposed">Composed verses</button>
+        <div class="preset-pills" role="group" aria-label="Specimens">
+          <button type="button" class="pill is-active" aria-pressed="true" data-spec="compare" data-i18n="specCompare">1434 Print vs. Revival</button>
+          <button type="button" class="pill" aria-pressed="false" data-spec="hunmin" data-i18n="specHunmin">Hunminjeongeum (1446)</button>
+          <button type="button" class="pill" aria-pressed="false" data-spec="daxueLunyu" data-i18n="specDaxueLunyu">Daxue &amp; Lunyu (Warichu)</button>
+          <button type="button" class="pill" aria-pressed="false" data-spec="shishuo" data-i18n="specShishuo">Shishuo Xinyu</button>
+          <button type="button" class="pill" aria-pressed="false" data-spec="lanting" data-i18n="specLanting">Lantingji Xu</button>
+          <button type="button" class="pill" aria-pressed="false" data-spec="composed" data-i18n="specComposed">Composed verses</button>
         </div>
       </div>
 
       <figure class="specimen-frame double-frame">
         <div class="specimen-media">
-          <img id="specimen-img" src="/specimens/page-comparison.jpg" alt="Side-by-side comparison of the 1434 print and OpenGabin revival" loading="lazy">
+          <img id="specimen-img" src="/specimens/page-comparison.jpg" alt="Left: 1434 Kyoto University Library print (RB00012997, leaf 72 right). Right: typeset in OpenGabin Large and Small." loading="lazy">
         </div>
         <figcaption id="specimen-caption" data-i18n="specCaptionCompare">
           Left: 1434 Kyoto University Library print (RB00012997, leaf 72 right). Right: typeset in OpenGabin Large and Small.
@@ -223,9 +221,9 @@
       <div class="section-head">
         <h2 data-i18n="glyphsTitle">Glyph &amp; Provenance Index</h2>
         <div class="seg" role="group" aria-label="Glyph face filter">
-          <button type="button" class="seg-btn is-active" data-gface="large"><span data-i18n="faceLarge">Large</span> <em>3,824</em></button>
-          <button type="button" class="seg-btn" data-gface="small"><span data-i18n="faceSmall">Small</span> <em>1,561</em></button>
-          <button type="button" class="seg-btn" data-gface="composed"><span data-i18n="statComposed">Composed</span> <em>115</em></button>
+          <button type="button" class="seg-btn is-active" aria-pressed="true" data-gface="large"><span data-i18n="faceLarge">Large</span> <em>3,824</em></button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-gface="small"><span data-i18n="faceSmall">Small</span> <em>1,561</em></button>
+          <button type="button" class="seg-btn" aria-pressed="false" data-gface="composed"><span data-i18n="statComposed">Composed</span> <em>115</em></button>
         </div>
       </div>
 

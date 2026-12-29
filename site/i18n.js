@@ -16,6 +16,7 @@ export const I18N = {
     statComposed: "Composed (parts)",
     statLicense: "SIL OFL 1.1",
     testerTitle: "Live Type Tester",
+    testerSample: "Sample text",
     testerFace: "Face",
     faceLarge: "Large",
     faceSmall: "Small",
@@ -29,17 +30,23 @@ export const I18N = {
     testerSize: "Size",
     testerTrack: "Tracking",
     testerLeading: "Line height",
-    sampleDaxue: "Daxue Yanyi (1434)",
-    sampleLanting: "Lantingji Xu",
-    sampleShishuo: "Shishuo Xinyu",
-    sampleComposed: "Composed verses",
+    grpWarichu: "Double-column commentary (Large + Small)",
+    grpJoseon: "Joseon & Korean classics",
+    grpCanon: "Classical canon",
+    grpComposed: "Composed layer",
     specimenTitle: "Print & Typeset Specimens",
     specCompare: "1434 Print vs. Revival",
+    specHunmin: "Hunminjeongeum (1446)",
+    specDaxueLunyu: "Daxue & Lunyu (Warichu)",
     specShishuo: "Shishuo Xinyu",
     specLanting: "Lantingji Xu",
     specComposed: "Composed verses",
     specCaptionCompare:
       "Left: 1434 Kyoto University Library print (RB00012997, leaf 72 right). Right: typeset in OpenGabin Large and Small.",
+    specCaptionHunmin:
+      "Royal preface to Hunminjeongeum (1446) set in 1434 OpenGabin Large — every character attested in the original bronze type.",
+    specCaptionDaxueLunyu:
+      "Great Learning and Analects set in OpenGabin Large with double-column Small commentary (warichu) — 100% attested glyphs.",
     specCaptionShishuo:
       "Shishuo Xinyu set in OpenGabin Large with double-column Small commentary (warichu) and automatic alternate cycling.",
     specCaptionLanting:
@@ -96,6 +103,7 @@ export const I18N = {
     statComposed: "조합자 (부품 결합)",
     statLicense: "SIL OFL 1.1",
     testerTitle: "실시간 조판 시험",
+    testerSample: "예문 선택",
     testerFace: "글꼴",
     faceLarge: "대자",
     faceSmall: "소자",
@@ -109,17 +117,23 @@ export const I18N = {
     testerSize: "크기",
     testerTrack: "자간",
     testerLeading: "행간",
-    sampleDaxue: "대학연의 (1434)",
-    sampleLanting: "난정집서",
-    sampleShishuo: "세설신어",
-    sampleComposed: "조합자 시구",
+    grpWarichu: "쌍행 협주 (대자 + 소자)",
+    grpJoseon: "조선·한국 고전",
+    grpCanon: "경사자집 고전",
+    grpComposed: "조합자 시구",
     specimenTitle: "원본 판본과 조판 견본",
     specCompare: "1434년 원판 대비",
+    specHunmin: "훈민정음 어제서 (1446)",
+    specDaxueLunyu: "대학·논어 (쌍행주)",
     specShishuo: "세설신어 (쌍행주)",
     specLanting: "난정집서",
     specComposed: "조합자 시구",
     specCaptionCompare:
       "왼쪽: 1434년 교토대학 소장본 원판(RB00012997, 제72면 우측). 오른쪽: 오픈갑인 대자·소자로 재조판.",
+    specCaptionHunmin:
+      "1434년 초주갑인자 대자로 조판한 1446년 『훈민정음』 어제서. 전 글자가 원본 동활자에 실인되어 있습니다.",
+    specCaptionDaxueLunyu:
+      "오픈갑인 대자와 쌍행 소자(할주)로 조판한 『대학』 경1장 및 『논어』 학이편(전 글자 100% 실인).",
     specCaptionShishuo:
       "오픈갑인 대자와 쌍행 소자(할주), 자동 이체자 순환으로 조판한 『세설신어』.",
     specCaptionLanting:
@@ -176,6 +190,7 @@ export const I18N = {
     statComposed: "拼合字（部件）",
     statLicense: "SIL OFL 1.1",
     testerTitle: "線上排印試打",
+    testerSample: "古典範例",
     testerFace: "字款",
     faceLarge: "大字",
     faceSmall: "小字",
@@ -189,17 +204,23 @@ export const I18N = {
     testerSize: "字級",
     testerTrack: "字距",
     testerLeading: "行距",
-    sampleDaxue: "大學衍義（1434）",
-    sampleLanting: "蘭亭集序",
-    sampleShishuo: "世說新語",
-    sampleComposed: "拼合詩句",
+    grpWarichu: "雙行小字夾注（大字＋小字）",
+    grpJoseon: "朝鮮典籍",
+    grpCanon: "經史子集",
+    grpComposed: "拼合字詩句",
     specimenTitle: "原書影印與排印對照",
     specCompare: "1434年原書對照",
+    specHunmin: "訓民正音御製序（1446）",
+    specDaxueLunyu: "大學・論語（雙行夾注）",
     specShishuo: "世說新語（夾注）",
     specLanting: "蘭亭集序",
     specComposed: "拼合詩句",
     specCaptionCompare:
       "左：京都大學藏1434年原印本（RB00012997第72葉右半葉）；右：開放甲寅大字、小字重排。",
+    specCaptionHunmin:
+      "以1434年初鑄甲寅字大字排印1446年《訓民正音》御製序，全篇字形皆見於原書實印。",
+    specCaptionDaxueLunyu:
+      "以開放甲寅大字配雙行小字夾注排印《大學》經一章與《論語・學而》，全篇100%原印字形。",
     specCaptionShishuo:
       "以開放甲寅大字配雙行小字夾注及異體輪替排印《世說新語》。",
     specCaptionLanting:
@@ -256,6 +277,7 @@ export const I18N = {
     statComposed: "拼合字（部件）",
     statLicense: "SIL OFL 1.1",
     testerTitle: "在线排印试打",
+    testerSample: "古典范例",
     testerFace: "字款",
     faceLarge: "大字",
     faceSmall: "小字",
@@ -269,17 +291,23 @@ export const I18N = {
     testerSize: "字号",
     testerTrack: "字距",
     testerLeading: "行距",
-    sampleDaxue: "大学衍义（1434）",
-    sampleLanting: "兰亭集序",
-    sampleShishuo: "世说新语",
-    sampleComposed: "拼合诗句",
+    grpWarichu: "双行小字夹注（大字＋小字）",
+    grpJoseon: "朝鲜典籍",
+    grpCanon: "经史子集",
+    grpComposed: "拼合字诗句",
     specimenTitle: "原书影印与排印对照",
     specCompare: "1434年原书对照",
+    specHunmin: "训民正音御制序（1446）",
+    specDaxueLunyu: "大学・论语（双行夹注）",
     specShishuo: "世说新语（夹注）",
     specLanting: "兰亭集序",
     specComposed: "拼合诗句",
     specCaptionCompare:
       "左：京都大学藏1434年原印本（RB00012997第72叶右半叶）；右：开放甲寅大字、小字重排。",
+    specCaptionHunmin:
+      "以1434年初铸甲寅字大字排印1446年《训民正音》御制序，全篇字形皆见于原书实印。",
+    specCaptionDaxueLunyu:
+      "以开放甲寅大字配双行小字夹注排印《大学》经一章与《论语・学而》，全篇100%原印字形。",
     specCaptionShishuo:
       "以开放甲寅大字配双行小字夹注及异体轮替排印《世说新语》。",
     specCaptionLanting:
@@ -336,6 +364,7 @@ export const I18N = {
     statComposed: "合成字（部品）",
     statLicense: "SIL OFL 1.1",
     testerTitle: "ライブ組版テスター",
+    testerSample: "古典例文",
     testerFace: "書体",
     faceLarge: "大字",
     faceSmall: "小字",
@@ -349,17 +378,23 @@ export const I18N = {
     testerSize: "サイズ",
     testerTrack: "字間",
     testerLeading: "行間",
-    sampleDaxue: "大学衍義（1434）",
-    sampleLanting: "蘭亭集序",
-    sampleShishuo: "世説新語",
-    sampleComposed: "合成字詩句",
+    grpWarichu: "二行割注（大字＋小字）",
+    grpJoseon: "朝鮮典籍",
+    grpCanon: "経史子集",
+    grpComposed: "合成字詩句",
     specimenTitle: "原本影印・組版見本",
     specCompare: "1434年原本対照",
+    specHunmin: "訓民正音御製序（1446）",
+    specDaxueLunyu: "大学・論語（二行割注）",
     specShishuo: "世説新語（割注）",
     specLanting: "蘭亭集序",
     specComposed: "合成字詩句",
     specCaptionCompare:
       "左：京都大学蔵1434年原本（RB00012997第72葉右半葉）。右：オープン甲寅大字・小字による再組版。",
+    specCaptionHunmin:
+      "1434年初鋳甲寅字大字で組んだ1446年『訓民正音』御製序。全字が原本銅活字に実印されています。",
+    specCaptionDaxueLunyu:
+      "オープン甲寅大字と二行割注小字で組んだ『大学』経一章・『論語』学而篇（全字100%実印）。",
     specCaptionShishuo:
       "オープン甲寅大字と二行割注小字、異体字自動切替で組んだ『世説新語』。",
     specCaptionLanting:
@@ -401,13 +436,97 @@ export const I18N = {
   },
 };
 
-export const SAMPLES = {
-  daxue:
-    "天下之本在國國之本在家家之本在身\n五月斯螽動股六月莎雞振羽七月在野八月在宇九月在戸十月蟋蟀入我牀下\n十月穫稻爲此春酒以介眉壽",
-  lanting:
-    "永和九年歲在癸丑暮春之初會于會稽山陰之蘭亭脩禊事也群賢畢至少長咸集此地有崇山峻領茂林脩竹又有清流激湍映帶左右引以爲流觴曲水列坐其次",
-  shishuo:
-    "晉武帝問孫皓聞南人好作爾汝歌頗能爲不皓正飲酒因舉觴勸帝而言曰昔與汝爲鄰今與汝爲臣上汝一杯酒令汝壽萬春帝悔之",
-  composed:
-    "丞相祠堂何處尋錦官城外柏森森\n初極狹纔通人復行數十步\n春風拂檻茅檐長掃水何澹澹\n花明又一村估客樂",
-};
+export const SAMPLE_GROUPS = [
+  {
+    groupKey: "grpWarichu",
+    items: [
+      {
+        id: "daxue-warichu",
+        label: "《大學衍義・詩七月》（1434原書・雙行夾注）",
+        text: "一之日于貉(謂取狐狸皮也)取彼狐狸為公子裘(同上)二之日其同(同會也聚也)載纘武功(繼也功事也)\n五月斯螽動股(蝗類)六月莎雞振羽(如莎雞)七月在野八月在宇(屋雷也)九月在戸十月蟋蟀入我牀下(自七月在野至十月入下皆言蟋蟀漸近人也)",
+      },
+      {
+        id: "daxue-jing",
+        label: "《大學》經一章（朱子章句・雙行夾注）",
+        text: "大學之道在明明德在親民在止於至善(朱子曰大學者大人之學也明德者人之所得乎天而虛靈不昧以具衆理而應萬事者也)\n知止而后有定定而后能靜靜而后能安安而后能慮慮而后能得物有本末事有終始知所先後則近道矣",
+      },
+      {
+        id: "lunyu-warichu",
+        label: "《論語・學而為政》（集注・雙行夾注）",
+        text: "子曰學而時習之不亦說乎(說音悅學之為言效也)有朋自逺方來不亦樂乎人不知而不慍不亦君子乎\n子曰為政以德譬如北辰居其所而衆星共之(政之為言正也所以正人之不正也)",
+      },
+      {
+        id: "shishuo",
+        label: "《世說新語・排調》（劉孝標注・雙行夾注）",
+        text: "晉武帝問孫皓(吳錄曰皓字元宗一名彭祖大皇帝孫也景帝崩皓嗣位為晉所滅封歸命侯)聞南人好作爾汝歌頗能為不皓正飲酒因舉觴勸帝而言曰昔與汝為鄰今與汝為臣上汝一杯酒令汝壽萬春帝悔之",
+      },
+    ],
+  },
+  {
+    groupKey: "grpJoseon",
+    items: [
+      {
+        id: "hunmin",
+        label: "《訓民正音》御製序（1446・全字實印）",
+        text: "國之語音異乎中國與文字不相流通\n故愚民有所欲言而終不得伸其情者多矣\n予為此憫然新制二十八字欲使人人易習便於日用耳",
+      },
+      {
+        id: "samguk",
+        label: "《三國史記》進三國史表（金富軾）",
+        face: "composed",
+        text: "臣金富軾言伏以古之列國亦各置史官以記事\n故孟子曰晉之乘楚之檮杌魯之春秋一也\n惟此海東三國歷年長久宜其事實著在方策",
+      },
+      {
+        id: "nogeoldae",
+        label: "《老乞大》（高麗漢語會話・Glyph Atlas藏書）",
+        text: "大哥你從那裏來我從高麗王京來如今那裏去我徃北京去你幾時離了王京我這月初一日離了王京",
+      },
+    ],
+  },
+  {
+    groupKey: "grpCanon",
+    items: [
+      {
+        id: "zhongyong",
+        label: "《中庸》第一章（全字實印）",
+        text: "天命之謂性率性之謂道脩道之謂教\n道也者不可須臾離也可離非道也\n是故君子戒愼乎其所不睹恐懼乎其所不聞莫見乎隱莫顯乎微故君子愼其獨也",
+      },
+      {
+        id: "mengzi",
+        label: "《孟子》梁惠王（全字實印）",
+        text: "孟子見梁惠王王曰叟不逺千里而來亦將有以利吾國乎\n孟子對曰王何必曰利亦有仁義而已矣\n王曰何以利吾國大夫曰何以利吾家士庶人曰何以利吾身上下交征利而國危矣",
+      },
+      {
+        id: "shiji",
+        label: "《史記》太史公自序（全字實印）",
+        text: "太史公曰先人有言自周公卒五百歲而有孔子\n孔子卒後至於今五百歲有能紹明世正易傳繼春秋本詩書禮樂之際\n意在斯乎意在斯乎小子何敢讓焉",
+      },
+      {
+        id: "tongjian",
+        label: "《資治通鑑》周紀一（司馬光）",
+        text: "初命晉大夫魏斯趙籍韓虔為諸侯\n臣光曰臣聞天子之職莫大於禮禮莫大於分分莫大於名\n何謂禮紀綱是也何謂分君臣是也何謂名公侯卿大夫是也",
+      },
+      {
+        id: "chushi",
+        label: "《出師表》（諸葛亮・全字實印）",
+        text: "先帝創業未半而中道崩殂今天下三分益州疲弊此誠危急存亡之秋也\n然侍衞之臣不懈於内忠志之士忘身於外者蓋追先帝之殊遇欲報之於陛下也",
+      },
+      {
+        id: "lanting",
+        label: "《蘭亭集序》（王羲之）",
+        text: "永和九年歲在癸丑暮春之初會于會稽山隂之蘭亭脩禊事也羣賢畢至少長咸集此地有崇山峻領茂林脩竹又有清流激湍映帶左右引以為流觴曲水列坐其次",
+      },
+    ],
+  },
+  {
+    groupKey: "grpComposed",
+    items: [
+      {
+        id: "composed",
+        label: "古典詩句（大字＋拼合字・全字覆蓋）",
+        face: "composed",
+        text: "丞相祠堂何處尋錦官城外柏森森\n初極狹纔通人復行數十步\n春風拂檻茅檐長掃水何澹澹\n花明又一村估客樂",
+      },
+    ],
+  },
+];
