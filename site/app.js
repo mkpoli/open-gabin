@@ -363,12 +363,23 @@ function openGlyphDialog(r) {
     const shownAlts = Math.min(r.a || 0, maxSs);
     if (shownAlts > 0) rows.push([t("dlgAlternates"), `${r.a} (ss01${shownAlts > 1 ? `–ss0${shownAlts}` : ""})`]);
     if (r.tx) rows.push([t("dlgTextForm"), r.tx]);
-    if (r.p) {
+    if (r.src) {
+      const place = r.p ? `${r.p[2]} (${r.p[3]} col ${r.p[4]} row ${r.p[5]})` : "";
+      rows.push([t("dlgPrimaryPlace"), `${r.src}${place ? " · " + place : ""}`]);
+    } else if (r.p) {
       rows.push([
         t("dlgPrimaryPlace"),
         `${t("dlgVolume", { j: r.p[0] ?? "?", l: r.p[1] || "?", h: r.p[3], c: r.p[4], r: r.p[5] })} · ${r.p[2]}`,
       ]);
     }
+  }
+  const srcLink = $("#dlg-source-link");
+  if (r.url) {
+    srcLink.href = r.url;
+    srcLink.textContent = `${r.src || "Source IIIF"} ↗`;
+  } else {
+    srcLink.href = "https://rmda.kulib.kyoto-u.ac.jp/item/rb00012997";
+    srcLink.textContent = t("dlgSourceLink");
   }
 
   meta.replaceChildren(
