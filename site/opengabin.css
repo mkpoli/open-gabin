@@ -1,0 +1,28 @@
+/*
+ * OpenGabin (開放甲寅 / 오픈갑인 / オープン甲寅) v1.000
+ * License: SIL Open Font License 1.1 (https://github.com/mkpoli/open-gabin/blob/main/LICENSE)
+ * Repository: https://github.com/mkpoli/open-gabin
+ */
+@font-face {
+  font-family: "OpenGabin Large";
+  src: url("https://gabin.mkpo.li/fonts/OpenGabinLarge-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenGabin Small";
+  src: url("https://gabin.mkpo.li/fonts/OpenGabinSmall-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenGabin Composed";
+  src: url("https://gabin.mkpo.li/fonts/OpenGabinComposed-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

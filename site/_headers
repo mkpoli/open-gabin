@@ -1,0 +1,11 @@
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+/opengabin.css
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
