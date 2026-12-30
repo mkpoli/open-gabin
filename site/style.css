@@ -1,21 +1,37 @@
-/* Local webfonts (same origin for fast rendering + CORS enabled via _headers) */
+/* Preloaded fast-paint hero & default-sample subsets (~72 KB + 33 KB) */
+@font-face {
+  font-family: "OpenGabin Hero Large";
+  src: url("/fonts/OpenGabinHeroLarge-Regular.woff2?v=1.100") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "OpenGabin Hero Small";
+  src: url("/fonts/OpenGabinHeroSmall-Regular.woff2?v=1.100") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Full local webfonts (version-busted for immutable caching) */
 @font-face {
   font-family: "OpenGabin Large";
-  src: url("/fonts/OpenGabinLarge-Regular.woff2") format("woff2");
+  src: url("/fonts/OpenGabinLarge-Regular.woff2?v=1.100") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "OpenGabin Small";
-  src: url("/fonts/OpenGabinSmall-Regular.woff2") format("woff2");
+  src: url("/fonts/OpenGabinSmall-Regular.woff2?v=1.100") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "OpenGabin Composed";
-  src: url("/fonts/OpenGabinComposed-Regular.woff2") format("woff2");
+  src: url("/fonts/OpenGabinComposed-Regular.woff2?v=1.100") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -170,7 +186,7 @@ body {
   height: 26px;
   background: var(--seal);
   color: var(--seal-ink);
-  font-family: "OpenGabin Large", serif;
+  font-family: "OpenGabin Large", "OpenGabin Hero Large", serif;
   font-size: 15px;
   line-height: 1;
   border-radius: 2px;
@@ -383,7 +399,7 @@ body {
 }
 .gabin-col {
   margin: 0 0 0 1rem;
-  font-family: "OpenGabin Large", "Noto Serif CJK TC", serif;
+  font-family: "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif;
   font-feature-settings: "vert" 1, "calt" 1;
   line-height: 1.25;
 }
@@ -391,7 +407,7 @@ body {
 .gabin-col-main { font-size: clamp(2.1rem, 3.2vw, 2.75rem); letter-spacing: 0.08em; }
 .gabin-col-sub { font-size: clamp(1.7rem, 2.5vw, 2.15rem); letter-spacing: 0.1em; color: var(--ink); }
 .gabin-col-note {
-  font-family: "OpenGabin Small", "OpenGabin Large", serif;
+  font-family: "OpenGabin Small", "OpenGabin Hero Small", "OpenGabin Large", serif;
   font-size: 1.55rem;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
@@ -408,7 +424,7 @@ body {
   grid-template-columns: 1fr 1fr;
   place-items: center;
   padding: 2px;
-  font-family: "OpenGabin Large", serif;
+  font-family: "OpenGabin Large", "OpenGabin Hero Large", serif;
   font-size: 14px;
   line-height: 1.05;
   writing-mode: vertical-rl;
@@ -519,6 +535,76 @@ body {
   margin: 0;
 }
 
+/* Ink color swatches (墨 / 朱批 / 黛藍 / custom) */
+.ink-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 30px;
+}
+.ink-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  cursor: pointer;
+  transition: transform 110ms ease, outline-color 110ms ease;
+}
+.ink-swatch:hover { transform: scale(1.08); }
+.ink-swatch.is-active {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ink-swatch:focus-visible,
+.ink-custom:focus-visible {
+  outline: 2px solid var(--seal-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--paper-raised);
+}
+.ink-default { background: var(--ink); }
+.ink-zhupi { background: light-dark(#b92b27, #e5584b); border-color: light-dark(#8f1f1c, #f07b6d); }
+.ink-indigo { background: light-dark(#244263, #7da8d6); border-color: light-dark(#1a314a, #9ec0e6); }
+
+.ink-custom-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  cursor: pointer;
+}
+.ink-custom-wrap.is-active {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ink-custom {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ink-custom::-webkit-color-swatch-wrapper { padding: 0; }
+.ink-custom::-webkit-color-swatch { border: 0; border-radius: 2px; }
+.ink-custom::-moz-color-swatch { border: 0; border-radius: 2px; }
+
+.tester-stage-wrap[data-ink="zhupi"] {
+  --tester-ink: light-dark(#b92b27, #e5584b);
+  --tester-ink-sub: light-dark(#9a2320, #d46a60);
+}
+.tester-stage-wrap[data-ink="indigo"] {
+  --tester-ink: light-dark(#244263, #7da8d6);
+  --tester-ink-sub: light-dark(#32567d, #93b9e0);
+}
+.tester-stage-wrap[data-ink="custom"] {
+  --tester-ink-sub: color-mix(in srgb, var(--tester-ink) 84%, var(--paper));
+}
+
 .tester-stage-wrap {
   margin-top: 1rem;
   height: 410px;
@@ -535,7 +621,9 @@ body {
 }
 .tester-stage {
   outline: none;
-  font-family: "OpenGabin Large", "Noto Serif CJK TC", serif;
+  color: var(--tester-ink, var(--ink));
+  caret-color: var(--tester-ink, var(--ink));
+  font-family: "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif;
   font-size: 44px;
   line-height: 1.55;
   letter-spacing: 0.04em;
@@ -580,12 +668,12 @@ body {
   flex-direction: column;
   justify-content: flex-start;
   vertical-align: middle;
-  font-family: "OpenGabin Small", "OpenGabin Large", "Noto Serif CJK TC", serif;
+  font-family: "OpenGabin Small", "OpenGabin Hero Small", "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif;
   font-size: 0.54em;
   line-height: 1.02;
   letter-spacing: 0.02em;
   margin-block: 0.12em;
-  color: var(--ink-muted);
+  color: var(--tester-ink-sub, var(--ink-muted));
 }
 .tester-stage-wrap[data-dir="horizontal"] .warichu {
   display: inline;

@@ -68,6 +68,9 @@ function applyLang(next) {
   for (const el of $$("[data-i18n-aria]")) {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   }
+  for (const el of $$("[data-i18n-title]")) {
+    el.title = t(el.dataset.i18nTitle);
+  }
   buildSampleSelect();
   const s = SPECIMENS[currentSpec];
   if (s) $("#specimen-img").alt = t(s.cap);
@@ -151,10 +154,10 @@ function renderSampleText(raw) {
 function updateTesterStyle() {
   const fam =
     currentFace === "small"
-      ? '"OpenGabin Small", "Noto Serif CJK TC", serif'
+      ? '"OpenGabin Small", "OpenGabin Hero Small", "Noto Serif CJK TC", serif'
       : currentFace === "composed"
-        ? '"OpenGabin Composed", "OpenGabin Large", "Noto Serif CJK TC", serif'
-        : '"OpenGabin Large", "Noto Serif CJK TC", serif';
+        ? '"OpenGabin Composed", "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif'
+        : '"OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif';
   stage.style.fontFamily = fam;
   stageWrap.dataset.dir = currentDir;
 
@@ -217,6 +220,49 @@ $("#sample-select").addEventListener("change", (e) => {
 for (const id of ["#ctrl-size", "#ctrl-track", "#ctrl-leading", "#alt-mode"]) {
   $(id).addEventListener("input", updateTesterStyle);
 }
+
+/* --- Ink color selector (default ink / 朱批 / indigo / custom) --- */
+const customInkInput = $("#ctrl-ink-custom");
+const customInkWrap = customInkInput.closest(".ink-custom-wrap");
+const inkButtons = $$("button[data-ink]");
+
+function setInk(mode, customHex) {
+  if (mode === "default") {
+    delete stageWrap.dataset.ink;
+    stageWrap.style.removeProperty("--tester-ink");
+  } else if (mode === "custom" && customHex) {
+    stageWrap.dataset.ink = "custom";
+    stageWrap.style.setProperty("--tester-ink", customHex);
+  } else {
+    stageWrap.dataset.ink = mode;
+    stageWrap.style.removeProperty("--tester-ink");
+  }
+  for (const b of inkButtons) {
+    const on = b.dataset.ink === mode;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  customInkWrap.classList.toggle("is-active", mode === "custom");
+}
+
+for (const btn of inkButtons) {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.ink;
+    setInk(mode);
+    const dark = renderedScheme() === "dark";
+    if (mode === "zhupi") customInkInput.value = dark ? "#e5584b" : "#b92b27";
+    else if (mode === "indigo") customInkInput.value = dark ? "#7da8d6" : "#244263";
+  });
+}
+
+for (const ev of ["input", "change"]) {
+  customInkInput.addEventListener(ev, (e) => {
+    setInk("custom", e.target.value);
+  });
+}
+customInkInput.addEventListener("click", () => {
+  if (stageWrap.dataset.ink !== "custom") setInk("custom", customInkInput.value);
+});
 
 /* --- Specimen Switcher --- */
 const SPECIMENS = {

@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://gabin.mkpo.li/">
   <meta property="og:image" content="https://gabin.mkpo.li/specimens/page-comparison.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/OpenGabinHeroLarge-Regular.woff2?v=1.100" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/OpenGabinHeroSmall-Regular.woff2?v=1.100" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body id="top">
@@ -175,6 +177,18 @@
           <div class="ctrl-group ctrl-range">
             <div class="ctrl-label"><label for="ctrl-leading" data-i18n="testerLeading">Line height</label><output id="out-leading" for="ctrl-leading">1.55</output></div>
             <input type="range" id="ctrl-leading" min="115" max="220" value="155">
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label" data-i18n="testerInk">Ink</span>
+            <div class="ink-bar" role="group" aria-label="Ink color" data-i18n-aria="testerInk">
+              <button type="button" class="ink-swatch ink-default is-active" aria-pressed="true" data-ink="default" title="Ink" data-i18n-title="inkDefault" data-i18n-aria="inkDefault"></button>
+              <button type="button" class="ink-swatch ink-zhupi" aria-pressed="false" data-ink="zhupi" title="Vermilion (朱批)" data-i18n-title="inkZhupi" data-i18n-aria="inkZhupi"></button>
+              <button type="button" class="ink-swatch ink-indigo" aria-pressed="false" data-ink="indigo" title="Indigo" data-i18n-title="inkIndigo" data-i18n-aria="inkIndigo"></button>
+              <label class="ink-custom-wrap" title="Custom" data-i18n-title="inkCustom">
+                <input type="color" id="ctrl-ink-custom" class="ink-custom" value="#b92b27" aria-label="Custom ink color" data-i18n-aria="inkCustom">
+              </label>
+            </div>
           </div>
         </div>
 
