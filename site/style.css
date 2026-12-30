@@ -36,13 +36,13 @@
   font-style: normal;
   font-display: swap;
 }
-/* Scaled Large & system fallbacks inside half-width Small warichu so missing Small glyphs never blow up */
+/* Scaled Large & system fallbacks inside half-width Small warichu so missing Small glyphs match Small optical width */
 @font-face {
   font-family: "OpenGabin Warichu Fallback";
   src: url("/fonts/OpenGabinLarge-Regular.woff2?v=1.100") format("woff2");
   font-weight: 400;
   font-style: normal;
-  size-adjust: 56%;
+  size-adjust: 52%;
   font-display: swap;
 }
 @font-face {
@@ -50,7 +50,7 @@
   src: local("Noto Serif CJK TC"), local("Noto Serif CJK KR"), local("Songti TC"), local("Yu Mincho"), local("Batang");
   font-weight: 400;
   font-style: normal;
-  size-adjust: 56%;
+  size-adjust: 52%;
 }
 
 /* Color scheme: follows system by default, reflects <meta name="color-scheme"> override */
@@ -650,12 +650,15 @@ body {
 .tester-stage-wrap[data-dir="vertical"] .tester-stage {
   writing-mode: vertical-rl;
   min-width: max-content;
+  background-origin: content-box;
+  border-right: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
   background-image: repeating-linear-gradient(
     to left,
     transparent 0,
-    transparent calc(1em * var(--tester-lh, 1.55) - 1px),
-    color-mix(in srgb, var(--rule) 45%, transparent) calc(1em * var(--tester-lh, 1.55) - 1px),
-    color-mix(in srgb, var(--rule) 45%, transparent) calc(1em * var(--tester-lh, 1.55))
+    transparent calc(var(--col-px, 68px) - 1px),
+    color-mix(in srgb, var(--rule) 55%, transparent) calc(var(--col-px, 68px) - 1px),
+    color-mix(in srgb, var(--rule) 55%, transparent) var(--col-px, 68px)
   );
 }
 .sample-picker {
@@ -678,33 +681,50 @@ body {
   writing-mode: horizontal-tb;
 }
 
-/* Inline double-column commentary (雙行小字 / warichu) locked to 1 column stride */
+/* Inline double-column commentary (雙行小字 / warichu):
+   OpenGabin Small is already half-width (500/1000 em), so setting it near 1em (0.90em)
+   fills ~90% of the main character width across two tight sub-columns, matching 1434 prints. */
 .warichu {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 0.08em;
-  vertical-align: middle;
-  width: 1.55em;
-  max-width: 1.55em;
+  gap: 0;
+  vertical-align: top;
+  width: var(--col-px, 68px);
+  max-width: var(--col-px, 68px);
   font-family: "OpenGabin Small", "OpenGabin Hero Small", "OpenGabin Warichu Fallback", "OpenGabin Warichu System", "Noto Serif CJK TC", serif;
-  font-size: 0.56em;
-  line-height: 0.72em;
-  letter-spacing: 0.02em;
-  margin-block: 0.14em;
-  color: var(--tester-ink-sub, var(--ink-muted));
+  font-size: 0.9em;
+  line-height: 0.52em;
+  letter-spacing: 0.01em;
+  margin-inline: 0.14em;
+  color: var(--tester-ink, var(--ink));
 }
 .warichu > .w-r,
 .warichu > .w-l {
   white-space: nowrap;
-  line-height: 0.72em;
+  width: 0.52em;
+  line-height: 0.52em;
+  display: block;
+}
+/* Optical calibration for glyphs missing from OpenGabin Small inside vertical warichu */
+.warichu .w-fb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif;
+  font-size: 0.5em;
+  line-height: 1;
+  width: 1.04em;
+  min-height: 1.81em;
+  vertical-align: top;
+  transform: scaleY(1.32);
 }
 .tester-stage-wrap[data-dir="horizontal"] .warichu {
   display: inline;
   width: auto;
   max-width: none;
-  font-size: 0.72em;
+  font-size: 0.78em;
   line-height: inherit;
   margin-inline: 0;
 }
@@ -712,8 +732,19 @@ body {
 .tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-last] { margin-inline-end: 0.2em; }
 .tester-stage-wrap[data-dir="horizontal"] .warichu > .w-r,
 .tester-stage-wrap[data-dir="horizontal"] .warichu > .w-l {
+  display: inline;
+  width: auto;
   white-space: normal;
   line-height: inherit;
+}
+.tester-stage-wrap[data-dir="horizontal"] .warichu .w-fb {
+  display: inline;
+  font-family: inherit;
+  font-size: 1em;
+  width: auto;
+  min-height: 0;
+  vertical-align: baseline;
+  transform: none;
 }
 .tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-first]::before { content: "（"; }
 .tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-last]::after { content: "）"; }

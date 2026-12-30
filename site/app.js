@@ -128,12 +128,36 @@ const stageWrap = $("#tester-stage-wrap");
 let activeSampleRaw = null;
 let userEditedStage = false;
 let lastPerCol = 0;
+let smallCharSet = null;
 
 function maxWarichuPerSubCol() {
   const size = Number($("#ctrl-size").value) || 44;
   const availH = Math.max(180, (stageWrap.clientHeight || 410) - 52);
-  // Warichu glyphs are 0.56em tall + small tracking; keep each sub-column well within stage height
-  return Math.max(3, Math.floor(availH / (size * 0.62)));
+  // OpenGabin Small is set at 0.90em with 0.905 vertical advance (~0.84em/char)
+  return Math.max(2, Math.floor(availH / (size * 0.86)));
+}
+
+function appendWarichuRun(el, chars) {
+  if (!smallCharSet) {
+    el.textContent = chars.join("");
+    return;
+  }
+  let buf = "";
+  for (const ch of chars) {
+    if (smallCharSet.has(ch) || /\s/.test(ch)) {
+      buf += ch;
+    } else {
+      if (buf) {
+        el.appendChild(document.createTextNode(buf));
+        buf = "";
+      }
+      const fb = document.createElement("span");
+      fb.className = "w-fb";
+      fb.textContent = ch;
+      el.appendChild(fb);
+    }
+  }
+  if (buf) el.appendChild(document.createTextNode(buf));
 }
 
 function renderSampleText(raw) {
@@ -159,10 +183,10 @@ function renderSampleText(raw) {
       if (i + chunkLen >= chars.length) wrap.dataset.wLast = "";
       const right = document.createElement("span");
       right.className = "w-r";
-      right.textContent = part.slice(0, half).join("");
+      appendWarichuRun(right, part.slice(0, half));
       const left = document.createElement("span");
       left.className = "w-l";
-      left.textContent = part.slice(half).join("");
+      appendWarichuRun(left, part.slice(half));
       wrap.append(right, left);
       frag.appendChild(wrap);
     }
@@ -191,13 +215,15 @@ function updateTesterStyle() {
   stage.style.fontFamily = fam;
   stageWrap.dataset.dir = currentDir;
 
-  const size = $("#ctrl-size").value;
+  const size = Number($("#ctrl-size").value);
   const track = (Number($("#ctrl-track").value) / 100).toFixed(2);
-  const leading = (Number($("#ctrl-leading").value) / 100).toFixed(2);
+  const leadingNum = Number($("#ctrl-leading").value) / 100;
+  const leading = leadingNum.toFixed(2);
+  const colPx = Math.round(size * leadingNum);
   stage.style.fontSize = `${size}px`;
   stage.style.letterSpacing = `${track}em`;
-  stage.style.lineHeight = leading;
-  stage.style.setProperty("--tester-lh", leading);
+  stage.style.lineHeight = currentDir === "vertical" ? `${colPx}px` : leading;
+  stage.style.setProperty("--col-px", `${colPx}px`);
   $("#out-size").textContent = `${size}px`;
   $("#out-track").textContent = `${track}em`;
   $("#out-leading").textContent = leading;
@@ -333,6 +359,17 @@ for (const btn of $$("[data-spec]")) {
 async function loadGlyphs() {
   const res = await fetch("/data/glyphs.json");
   glyphData = await res.json();
+  if (glyphData.small) {
+    smallCharSet = new Set(glyphData.small.map((r) => r.c));
+    if (
+      activeSampleRaw &&
+      !userEditedStage &&
+      document.activeElement !== stage &&
+      /\([^)]+\)/.test(activeSampleRaw)
+    ) {
+      renderSampleText(activeSampleRaw);
+    }
+  }
   renderGlyphs();
 }
 
