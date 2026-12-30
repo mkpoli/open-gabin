@@ -36,6 +36,22 @@
   font-style: normal;
   font-display: swap;
 }
+/* Scaled Large & system fallbacks inside half-width Small warichu so missing Small glyphs never blow up */
+@font-face {
+  font-family: "OpenGabin Warichu Fallback";
+  src: url("/fonts/OpenGabinLarge-Regular.woff2?v=1.100") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 56%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenGabin Warichu System";
+  src: local("Noto Serif CJK TC"), local("Noto Serif CJK KR"), local("Songti TC"), local("Yu Mincho"), local("Batang");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 56%;
+}
 
 /* Color scheme: follows system by default, reflects <meta name="color-scheme"> override */
 :root {
@@ -662,27 +678,45 @@ body {
   writing-mode: horizontal-tb;
 }
 
-/* Inline double-column commentary (雙行小字 / warichu) */
+/* Inline double-column commentary (雙行小字 / warichu) locked to 1 column stride */
 .warichu {
   display: inline-flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.08em;
   vertical-align: middle;
-  font-family: "OpenGabin Small", "OpenGabin Hero Small", "OpenGabin Large", "OpenGabin Hero Large", "Noto Serif CJK TC", serif;
-  font-size: 0.54em;
-  line-height: 1.02;
+  width: 1.55em;
+  max-width: 1.55em;
+  font-family: "OpenGabin Small", "OpenGabin Hero Small", "OpenGabin Warichu Fallback", "OpenGabin Warichu System", "Noto Serif CJK TC", serif;
+  font-size: 0.56em;
+  line-height: 0.72em;
   letter-spacing: 0.02em;
-  margin-block: 0.12em;
+  margin-block: 0.14em;
   color: var(--tester-ink-sub, var(--ink-muted));
+}
+.warichu > .w-r,
+.warichu > .w-l {
+  white-space: nowrap;
+  line-height: 0.72em;
 }
 .tester-stage-wrap[data-dir="horizontal"] .warichu {
   display: inline;
+  width: auto;
+  max-width: none;
   font-size: 0.72em;
   line-height: inherit;
-  margin-inline: 0.2em;
+  margin-inline: 0;
 }
-.tester-stage-wrap[data-dir="horizontal"] .warichu::before { content: "（"; }
-.tester-stage-wrap[data-dir="horizontal"] .warichu::after { content: "）"; }
+.tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-first] { margin-inline-start: 0.2em; }
+.tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-last] { margin-inline-end: 0.2em; }
+.tester-stage-wrap[data-dir="horizontal"] .warichu > .w-r,
+.tester-stage-wrap[data-dir="horizontal"] .warichu > .w-l {
+  white-space: normal;
+  line-height: inherit;
+}
+.tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-first]::before { content: "（"; }
+.tester-stage-wrap[data-dir="horizontal"] .warichu[data-w-last]::after { content: "）"; }
 
 /* Specimen Frame */
 .specimen-frame { margin: 0; padding: 1.1rem; }
