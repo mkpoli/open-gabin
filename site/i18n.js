@@ -3,7 +3,7 @@ export const I18N = {
     title: "OpenGabin",
     subtitle: "1434 Joseon Bronze Movable Type",
     heroDesc:
-      "Open-source revival of the first-cast Gabinja (初鑄甲寅字, 1434), digitized directly from the Kyoto University Library copy of Daxue Yanyi (RB00012997).",
+      "Open-source revival of the first-cast Gabinja (初鑄甲寅字, 1434), digitized from Kyoto University Library Daxue Yanyi (RB00012997), NDL Yuzhi Wenji, and Keio University Library Jinsilu.",
     ctaDownload: "Download v1.100",
     ctaTester: "Try live type",
     navTester: "Type tester",
@@ -76,7 +76,7 @@ export const I18N = {
     dlgSourceLink: "View Kyoto University RB00012997",
     downloadTitle: "Download & Webfont",
     downloadIntro:
-      "Large and Small hold only characters attested in the 1434 print. Composed is distributed separately.",
+      "Large and Small hold only characters attested in the digitized 1434 Gabinja prints. Composed is distributed separately.",
     dlOtf: "Download OTF",
     dlWoff2: "Download WOFF2",
     dlSources: "Provenance JSON",
@@ -87,7 +87,7 @@ export const I18N = {
     releasePage: "GitHub Release v1.100",
     licenseLink: "SIL Open Font License 1.1",
     colophonSource:
-      "Images: Kyoto University Rare Materials Digital Archive, Daxue Yanyi vols. 23–43 (1434, 1-66/タ/4貴, RB00012997, Public Domain). Alignment text: Kanripo KR3a0058 (CC BY-SA 4.0).",
+      "Images: Kyoto University RMDA Daxue Yanyi vols. 23–43 (1434, RB00012997, Public Domain); NDL Yuzhi Wenji vols. 1–6 (1546 royal imprint, Public Domain); Keio University Library Jinsilu vols. 1–4 (1436, 132X-21-4, Open IIIF). Alignment text: Kanripo KR3a0058 (CC BY-SA 4.0).",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
   },
@@ -95,7 +95,7 @@ export const I18N = {
     title: "오픈갑인",
     subtitle: "1434년 조선 초주갑인자 동활자 복각",
     heroDesc:
-      "교토대학 부속도서관 소장 선덕 9년(1434) 초주갑인자본 『대학연의』(RB00012997)에서 직접 추출한 오픈소스 동활자 글꼴입니다.",
+      "교토대학 『대학연의』(RB00012997), 일본 국립국회도서관 『어제문집』, 게이오대학 『근사록』(132X-21-4) 등 1434년 초주갑인자본 3종에서 추출한 오픈소스 동활자 글꼴입니다.",
     ctaDownload: "v1.100 다운로드",
     ctaTester: "직접 써보기",
     navTester: "조판 시험",
@@ -168,7 +168,7 @@ export const I18N = {
     dlgSourceLink: "교토대학 RB00012997 원문 보기",
     downloadTitle: "다운로드 및 웹폰트",
     downloadIntro:
-      "대자와 소자는 1434년 판본에 실인된 글자만 수록합니다. 조합자는 별도 파일로 분리 제공합니다.",
+      "대자와 소자는 1434년 초주갑인자 판본 3종에 실인된 글자만 수록합니다. 조합자는 별도 파일로 분리 제공합니다.",
     dlOtf: "OTF 다운로드",
     dlWoff2: "WOFF2 다운로드",
     dlSources: "출처 JSON",
@@ -179,7 +179,7 @@ export const I18N = {
     releasePage: "GitHub 릴리스 v1.100",
     licenseLink: "SIL Open Font License 1.1",
     colophonSource:
-      "원본 도판: 교토대학 귀중자료 디지털아카이브 『대학연의』 권23–43(1434, 1-66/タ/4貴, RB00012997, 퍼블릭 도메인). 대조 본문: 한적 리포지터리 KR3a0058(CC BY-SA 4.0).",
+      "원본 도판: 교토대학 귀중자료 디지털아카이브 『대학연의』 권23–43(1434, RB00012997, 퍼블릭 도메인), 일본 국립국회도서관 『어제문집』 권1–6(1546 내사본, 퍼블릭 도메인), 게이오대학 도서관 『근사록』 권1–4(1436, 132X-21-4, Open IIIF). 대조 본문: 한적 리포지터리 KR3a0058(CC BY-SA 4.0).",
     themeToDark: "다크 모드로 전환",
     themeToLight: "라이트 모드로 전환",
   },
@@ -187,7 +187,7 @@ export const I18N = {
     title: "開放甲寅",
     subtitle: "1434年朝鮮初鑄甲寅字銅活字復刻",
     heroDesc:
-      "取材自京都大學附屬圖書館藏宣德九年（1434）初鑄甲寅字本《大學衍義》（RB00012997），依原印字形直接數位化並以SIL OFL 1.1開源。",
+      "取材自京都大學藏《大學衍義》（RB00012997）、日本國會圖書館藏《御製文集》及慶應大學藏《近思錄》（132X-21-4）三部1434年初鑄甲寅字印本，依原印字形數位化並以SIL OFL 1.1開源。",
     ctaDownload: "下載v1.100",
     ctaTester: "線上試打",
     navTester: "線上試打",
@@ -260,7 +260,7 @@ export const I18N = {
     dlgSourceLink: "檢視京都大學RB00012997書影",
     downloadTitle: "字體下載與網頁字型",
     downloadIntro:
-      "大字與小字僅收錄1434年原書實印字形；拼合字另立分檔，互不混雜。",
+      "大字與小字僅收錄三部1434年初鑄甲寅字原書實印字形；拼合字另立分檔，互不混雜。",
     dlOtf: "下載OTF",
     dlWoff2: "下載WOFF2",
     dlSources: "出處對照JSON",
@@ -271,7 +271,7 @@ export const I18N = {
     releasePage: "GitHub Release v1.100",
     licenseLink: "SIL Open Font License 1.1",
     colophonSource:
-      "原書影印：京都大學貴重資料數位典藏《大學衍義》卷23–43（宣德九年1434、1-66/タ/4貴、RB00012997，公有領域）。對齊底本：漢籍リポジトリKR3a0058（CC BY-SA 4.0）。",
+      "原書影印：京都大學《大學衍義》卷23–43（1434、RB00012997，公有領域）、日本國會圖書館《御製文集》卷1–6（1546內賜本，公有領域）、慶應義塾大學《近思錄》卷1–4（1436、132X-21-4，Open IIIF）。對齊底本：漢籍リポジトリKR3a0058（CC BY-SA 4.0）。",
     themeToDark: "切換深色模式",
     themeToLight: "切換淺色模式",
   },
@@ -279,7 +279,7 @@ export const I18N = {
     title: "开放甲寅",
     subtitle: "1434年朝鲜初铸甲寅字铜活字复刻",
     heroDesc:
-      "取材自京都大学附属图书馆藏宣德九年（1434）初铸甲寅字本《大学衍义》（RB00012997），依原印字形直接数字化并以SIL OFL 1.1开源。",
+      "取材自京都大学藏《大学衍义》（RB00012997）、日本国会图书馆藏《御制文集》及庆应大学藏《近思录》（132X-21-4）三部1434年初铸甲寅字印本，依原印字形数字化并以SIL OFL 1.1开源。",
     ctaDownload: "下载v1.100",
     ctaTester: "在线试打",
     navTester: "在线试打",
@@ -352,7 +352,7 @@ export const I18N = {
     dlgSourceLink: "查看京都大学RB00012997书影",
     downloadTitle: "字体下载与网页字体",
     downloadIntro:
-      "大字与小字仅收录1434年原书实印字形；拼合字另立分档，互不混杂。",
+      "大字与小字仅收录三部1434年初铸甲寅字原书实印字形；拼合字另立分档，互不混杂。",
     dlOtf: "下载OTF",
     dlWoff2: "下载WOFF2",
     dlSources: "出处对照JSON",
@@ -363,7 +363,7 @@ export const I18N = {
     releasePage: "GitHub Release v1.100",
     licenseLink: "SIL Open Font License 1.1",
     colophonSource:
-      "原书影印：京都大学贵重资料数位典藏《大学衍义》卷23–43（宣德九年1434、1-66/タ/4貴、RB00012997，公有领域）。对齐底本：汉籍リポジトリKR3a0058（CC BY-SA 4.0）。",
+      "原书影印：京都大学《大学衍义》卷23–43（1434、RB00012997，公有领域）、日本国会图书馆《御制文集》卷1–6（1546内赐本，公有领域）、庆应义塾大学《近思录》卷1–4（1436、132X-21-4，Open IIIF）。对齐底本：汉籍リポジトリKR3a0058（CC BY-SA 4.0）。",
     themeToDark: "切换深色模式",
     themeToLight: "切换浅色模式",
   },
@@ -371,7 +371,7 @@ export const I18N = {
     title: "オープン甲寅",
     subtitle: "1434年朝鮮初鋳甲寅字銅活字復刻",
     heroDesc:
-      "京都大学附属図書館所蔵の宣徳9年（1434）初鋳甲寅字本『大学衍義』（RB00012997）から直接デジタル化したSIL OFL 1.1オープンソース書体です。",
+      "京都大学蔵『大学衍義』（RB00012997）・国立国会図書館蔵『御製文集』・慶應義塾大学蔵『近思録』（132X-21-4）の3種の1434年初鋳甲寅字本からデジタル化したSIL OFL 1.1オープンソース書体です。",
     ctaDownload: "v1.100をダウンロード",
     ctaTester: "試し打ち",
     navTester: "試し打ち",
@@ -444,7 +444,7 @@ export const I18N = {
     dlgSourceLink: "京都大学RB00012997を見る",
     downloadTitle: "ダウンロード・Webフォント",
     downloadIntro:
-      "大字・小字は1434年原本に実印された字形のみを収録します。合成字は別ファイルで提供します。",
+      "大字・小字は3種の1434年初鋳甲寅字原本に実印された字形のみを収録します。合成字は別ファイルで提供します。",
     dlOtf: "OTFをダウンロード",
     dlWoff2: "WOFF2をダウンロード",
     dlSources: "出典JSON",
@@ -455,7 +455,7 @@ export const I18N = {
     releasePage: "GitHub Release v1.100",
     licenseLink: "SIL Open Font License 1.1",
     colophonSource:
-      "原本画像：京都大学貴重資料デジタルアーカイブ『大学衍義』巻23–43（宣徳9年1434、1-66/タ/4貴、RB00012997、パブリックドメイン）。照合本文：漢籍リポジトリKR3a0058（CC BY-SA 4.0）。",
+      "原本画像：京都大学『大学衍義』巻23–43（1434、RB00012997、パブリックドメイン）、国立国会図書館『御製文集』巻1–6（1546内賜本、パブリックドメイン）、慶應義塾大学『近思録』巻1–4（1436、132X-21-4、Open IIIF）。照合本文：漢籍リポジトリKR3a0058（CC BY-SA 4.0）。",
     themeToDark: "ダークモードに切替",
     themeToLight: "ライトモードに切替",
   },
