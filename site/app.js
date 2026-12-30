@@ -125,31 +125,61 @@ document.addEventListener("keydown", (e) => {
 /* --- Live Type Tester with inline double-column warichu (雙行小字) --- */
 const stage = $("#tester-stage");
 const stageWrap = $("#tester-stage-wrap");
+let activeSampleRaw = null;
+let userEditedStage = false;
+let lastPerCol = 0;
+
+function maxWarichuPerSubCol() {
+  const size = Number($("#ctrl-size").value) || 44;
+  const availH = Math.max(180, (stageWrap.clientHeight || 410) - 52);
+  // Warichu glyphs are 0.56em tall + small tracking; keep each sub-column well within stage height
+  return Math.max(3, Math.floor(availH / (size * 0.62)));
+}
 
 function renderSampleText(raw) {
+  activeSampleRaw = raw;
+  userEditedStage = false;
   const frag = document.createDocumentFragment();
   const re = /\(([^)]+)\)/g;
+  const perCol = maxWarichuPerSubCol();
+  lastPerCol = perCol;
   let last = 0;
   for (const m of raw.matchAll(re)) {
     if (m.index > last) frag.appendChild(document.createTextNode(raw.slice(last, m.index)));
-    const note = m[1];
-    const chars = [...note];
-    const half = Math.ceil(chars.length / 2);
-    const wrap = document.createElement("span");
-    wrap.className = "warichu";
-    const right = document.createElement("span");
-    right.className = "w-r";
-    right.textContent = chars.slice(0, half).join("");
-    const left = document.createElement("span");
-    left.className = "w-l";
-    left.textContent = chars.slice(half).join("");
-    wrap.append(right, left);
-    frag.appendChild(wrap);
+    const chars = [...m[1]];
+    const maxChunk = perCol * 2;
+    const chunks = Math.max(1, Math.ceil(chars.length / maxChunk));
+    const chunkLen = Math.ceil(chars.length / chunks);
+    for (let i = 0; i < chars.length; i += chunkLen) {
+      const part = chars.slice(i, i + chunkLen);
+      const half = Math.ceil(part.length / 2);
+      const wrap = document.createElement("span");
+      wrap.className = "warichu";
+      if (i === 0) wrap.dataset.wFirst = "";
+      if (i + chunkLen >= chars.length) wrap.dataset.wLast = "";
+      const right = document.createElement("span");
+      right.className = "w-r";
+      right.textContent = part.slice(0, half).join("");
+      const left = document.createElement("span");
+      left.className = "w-l";
+      left.textContent = part.slice(half).join("");
+      wrap.append(right, left);
+      frag.appendChild(wrap);
+    }
     last = m.index + m[0].length;
   }
   if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last)));
   stage.replaceChildren(frag);
 }
+
+stage.addEventListener("input", () => {
+  userEditedStage = true;
+});
+
+window.addEventListener("resize", () => {
+  if (!activeSampleRaw || userEditedStage) return;
+  if (maxWarichuPerSubCol() !== lastPerCol) renderSampleText(activeSampleRaw);
+});
 
 function updateTesterStyle() {
   const fam =
@@ -218,7 +248,12 @@ $("#sample-select").addEventListener("change", (e) => {
 });
 
 for (const id of ["#ctrl-size", "#ctrl-track", "#ctrl-leading", "#alt-mode"]) {
-  $(id).addEventListener("input", updateTesterStyle);
+  $(id).addEventListener("input", () => {
+    updateTesterStyle();
+    if (id === "#ctrl-size" && activeSampleRaw && !userEditedStage) {
+      renderSampleText(activeSampleRaw);
+    }
+  });
 }
 
 /* --- Ink color selector (default ink / 朱批 / indigo / custom) --- */
